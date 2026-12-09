@@ -316,3 +316,8 @@ p code, li code, .explanation-box code, .why-needed-box code, .topic-desc code, 
 .footer-links-list .ft-group { break-after: avoid; }
 .footer-links-list .ft-group:first-child { margin-top: 0; }
 @media (max-width: 520px) { .footer-links-list { columns: 1; } }
+
+/* Boşqa darsliklar: bir neçta karta */
+.ft-sisters { display: grid; gap: 10px; margin-top: 16px; }
+.ft-sisters .ft-sister { margin-top: 0; }
+.ft-sister-mark { color: #fff; font: 700 11px var(--mono); }
