@@ -1403,11 +1403,7 @@ function renderTopicExercise() {
     // Modul oxirida: shu modulning 10+ savollik testiga ötiş
     if (isLastSub && hasLevel) {
         const track = ["c", "cpp", "dual"].includes(currentLanguageMode) ? currentLanguageMode : "c";
-        const lbl = currentLang === "en"
-            ? { h: `Module ${mod.num} test`, p: "You finished this module. Check yourself with the module quiz in Quiz Arena.", b: "📝 Start the module test" }
-            : (currentLang === "ru"
-                ? { h: `Тест модуля ${mod.num}`, p: "Модуль пройден. Проверьте себя тестом модуля в Quiz Arena.", b: "📝 Начать тест модуля" }
-                : { h: `${mod.num}-modul testi`, p: "Modul tugadi. Endi Quiz Arena'dagi modul testi bilan özingizni tekşiring.", b: "📝 Modul testini boşlaş" });
+        const lbl = { h: `${mod.num}-modul testi`, p: "Modul tugadi. Endi Quiz Arena'dagi modul testi bilan özingizni tekşiring.", b: "📝 Modul testini boşlaş" };
         html += `
             <div class="module-test-cta">
                 <div class="module-test-text">
@@ -1455,7 +1451,7 @@ function buildTopicExerciseCard(ex, index, total) {
             <div class="exercise-code-box">
                 <div class="exercise-code-header">
                     <span class="ex-code-lang">C / C++ Kod maydoni</span>
-                    <span class="ex-type-pill">⌨️ ${currentLang === 'en' ? "Fill in the blank" : (currentLang === 'ru' ? "Заполните пропуск" : "Böş joyni töldiring")}</span>
+                    <span class="ex-type-pill">⌨️ ${"Böş joyni töldiring"}</span>
                 </div>
                 <div class="exercise-code-editor">
                     <pre class="hljs"><code class="nohighlight hljs-fill-code">${codeBefore}<input type="text" id="exInput_${ex.id}" class="ex-fill-input ${isSolved ? 'is-correct' : ''}" value="${escapeHtml(preVal)}" placeholder="${escapeHtml(t.fillPlaceholder || '?')}" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter') checkTopicExercise('${ex.id}')">${codeAfter}</code></pre>
@@ -1471,8 +1467,8 @@ function buildTopicExerciseCard(ex, index, total) {
                 <button class="btn-ex-secondary" onclick="revealExerciseAnswer('${ex.id}')">
                     ${t.showAnswerBtn}
                 </button>
-                <button class="btn-ex-secondary" onclick="resetTopicExercise('${ex.id}')" title="${currentLang === 'en' ? 'Retry exercise' : (currentLang === 'ru' ? 'Попробовать снова' : 'Maşqni qaytadan yeçiş')}">
-                    ${t.retryBtn || (currentLang === 'en' ? "🔄 Retry" : (currentLang === 'ru' ? "🔄 Повторить" : "🔄 Qayta uriniş"))}
+                <button class="btn-ex-secondary" onclick="resetTopicExercise('${ex.id}')" title="${'Maşqni qaytadan yeçiş'}">
+                    ${t.retryBtn || ("🔄 Qayta uriniş")}
                 </button>
             </div>
         `;
@@ -1501,7 +1497,7 @@ function buildTopicExerciseCard(ex, index, total) {
                 <div class="exercise-code-box">
                     <div class="exercise-code-header">
                         <span class="ex-code-lang">Kod tahlili</span>
-                        <span class="ex-type-pill">${ex.type === 'predict_output' ? (currentLang === 'en' ? "🖥️ Predict the output" : (currentLang === 'ru' ? "🖥️ Найдите вывод кода" : "🖥️ Kod natijasini toping")) : (currentLang === 'en' ? "❓ Choose the correct answer" : (currentLang === 'ru' ? "❓ Выберите правильный ответ" : "❓ Töğri javobni tanlang"))}</span>
+                        <span class="ex-type-pill">${ex.type === 'predict_output' ? ("🖥️ Kod natijasini toping") : ("❓ Töğri javobni tanlang")}</span>
                     </div>
                     <div class="exercise-code-editor">
                         <pre><code class="language-cpp">${escapeHtml(ex.codeSnippet)}</code></pre>
@@ -1521,8 +1517,8 @@ function buildTopicExerciseCard(ex, index, total) {
                 <button class="btn-ex-secondary" onclick="revealExerciseAnswer('${ex.id}')">
                     ${t.showAnswerBtn}
                 </button>
-                <button class="btn-ex-secondary" onclick="resetTopicExercise('${ex.id}')" title="${currentLang === 'en' ? 'Retry exercise' : (currentLang === 'ru' ? 'Попробовать снова' : 'Maşqni qaytadan yeçiş')}">
-                    ${t.retryBtn || (currentLang === 'en' ? "🔄 Retry" : (currentLang === 'ru' ? "🔄 Повторить" : "🔄 Qayta uriniş"))}
+                <button class="btn-ex-secondary" onclick="resetTopicExercise('${ex.id}')" title="${'Maşqni qaytadan yeçiş'}">
+                    ${t.retryBtn || ("🔄 Qayta uriniş")}
                 </button>
             </div>
         `;
@@ -1563,7 +1559,7 @@ function buildTopicExerciseCard(ex, index, total) {
                     <div class="feedback-inner success-feedback animate-fade-in">
                         <span class="fb-icon">✓</span>
                         <div class="fb-body">
-                            <strong>${currentLang === 'en' ? "Awesome! Exercise completed correctly!" : (currentLang === 'ru' ? "Отлично! Упражнение выполнено верно!" : "Ajoyib! Maşq töğri bajarilgan!")}</strong>
+                            <strong>${"Ajoyib! Maşq töğri bajarilgan!"}</strong>
                             <p>${formatExplanation(ex.explanation || "")}</p>
                         </div>
                     </div>
@@ -1598,7 +1594,7 @@ function checkTopicExercise(exId) {
                 <div class="feedback-inner wrong-feedback animate-fade-in">
                     <span class="fb-icon">⚠️</span>
                     <div class="fb-body">
-                        <strong>${t.fillBlankPrompt || (currentLang === 'en' ? "Please type your answer in the blank!" : (currentLang === 'ru' ? "Пожалуйста, введите ответ в поле!" : "Iltimos, böş joyga javobni yozing!"))}</strong>
+                        <strong>${t.fillBlankPrompt || ("Iltimos, böş joyga javobni yozing!")}</strong>
                     </div>
                 </div>
             `;
@@ -1720,7 +1716,7 @@ function handleExerciseSuccess(ex, feedbackEl, inputEl) {
 
     if (!wasAlreadySolved) {
         USER_GAME_STATE.completedExercises[ex.id] = true;
-        addXP(ex.xp || 15, currentLang === 'en' ? "Exercise completed correctly!" : (currentLang === 'ru' ? "Упражнение выполнено верно!" : "Maşq töğri bajarildi!"));
+        addXP(ex.xp || 15, "Maşq töğri bajarildi!");
     } else {
         saveGameState();
     }
@@ -1730,7 +1726,7 @@ function handleExerciseSuccess(ex, feedbackEl, inputEl) {
         <div class="feedback-inner success-feedback animate-fade-in">
             <span class="fb-icon">✓</span>
             <div class="fb-body">
-                <strong>${currentLang === 'en' ? `Correct! +${ex.xp || 15} XP added!` : (currentLang === 'ru' ? `Правильно! +${ex.xp || 15} XP начислено!` : `Töğri! ${!wasAlreadySolved ? `+${ex.xp || 15} XP qöşildi!` : 'Qayta töğri yeçildi!'}`)}</strong>
+                <strong>${`Töğri! ${!wasAlreadySolved ? `+${ex.xp || 15} XP qöşildi!` : 'Qayta töğri yeçildi!'}`}</strong>
                 <span class="fb-streak-chip">🔥 Streak: ${USER_GAME_STATE.streak}</span>
                 <p class="fb-explanation">${formatExplanation(ex.explanation || "")}</p>
             </div>
@@ -1757,8 +1753,8 @@ function handleExerciseWrong(ex, feedbackEl, inputEl) {
         <div class="feedback-inner wrong-feedback animate-fade-in">
             <span class="fb-icon">✕</span>
             <div class="fb-body">
-                <strong>${currentLang === 'en' ? "Incorrect answer." : (currentLang === 'ru' ? "Неверный ответ." : "Notöğri javob.")}</strong>
-                <p>${currentLang === 'en' ? "Check your code again or use the <strong>💡 Hint</strong> button below!" : (currentLang === 'ru' ? "Проверьте код еще раз или воспользуйтесь кнопкой <strong>💡 Подсказка</strong> ниже!" : "Kodni yana bir bor tekşirib köring yoki quyidagi <strong>💡 Maslahat</strong> tugmasidan foydalaning!")}</p>
+                <strong>${"Notöğri javob."}</strong>
+                <p>${"Kodni yana bir bor tekşirib köring yoki quyidagi <strong>💡 Maslahat</strong> tugmasidan foydalaning!"}</p>
             </div>
         </div>
     `;
@@ -1803,7 +1799,7 @@ function revealExerciseAnswer(exId) {
             <div class="feedback-inner revealed-feedback animate-fade-in">
                 <span class="fb-icon">👁️</span>
                 <div class="fb-body">
-                    <strong>${currentLang === 'en' ? "Correct answer revealed:" : (currentLang === 'ru' ? "Показан правильный ответ:" : "Töğri javob körsatildi:")}</strong> <code>${escapeHtml(ex.type === 'fill_blank' ? ex.answers.join(currentLang === 'en' ? " or " : (currentLang === 'ru' ? " или " : " yoki ")) : String(ex.options[ex.correctIndex]))}</code>
+                    <strong>${"Töğri javob körsatildi:"}</strong> <code>${escapeHtml(ex.type === 'fill_blank' ? ex.answers.join(" yoki ") : String(ex.options[ex.correctIndex]))}</code>
                     <p>${formatExplanation(ex.explanation || "")}</p>
                 </div>
             </div>
@@ -2382,7 +2378,7 @@ function renderActiveQuizQuestion() {
             <!-- SAVOL VA KOD KARTASI -->
             <div class="in-game-question-card">
                 <div class="in-game-q-badge">
-                    ${q.type === 'fill_blank' ? (currentLang === 'en' ? "⌨️ Fill in the blank" : (currentLang === 'ru' ? "⌨️ Заполните пропуск" : "⌨️ Böş joyni töldiring")) : (q.type === 'predict_output' ? (currentLang === 'en' ? "🖥️ Predict output" : (currentLang === 'ru' ? "🖥️ Найдите вывод" : "🖥️ Kod natijasini toping")) : (currentLang === 'en' ? "❓ Correct answer" : (currentLang === 'ru' ? "❓ Правильный ответ" : "❓ Töğri javob")))}
+                    ${q.type === 'fill_blank' ? ("⌨️ Böş joyni töldiring") : (q.type === 'predict_output' ? ("🖥️ Kod natijasini toping") : ("❓ Töğri javob"))}
                 </div>
                 <h3 class="in-game-question-title">${escapeHtml(q.q)}</h3>
 
@@ -2579,11 +2575,11 @@ function finishQuizRun(isWin) {
         }
 
         const xpAward = isFinal ? 60 : 30;
-        addXP(xpAward, isFinal ? (currentLang === 'en' ? "🎓 Final Exam passed with distinction!" : (currentLang === 'ru' ? "🎓 Итоговый экзамен сдан на отлично!" : "🎓 Yakuniy Imtihon a'lo darajada topşirildi!")) : (currentLang === 'en' ? "Level completed successfully!" : (currentLang === 'ru' ? "Уровень успешно пройден!" : "Bosqiç muvaffaqiyatli yakunlandi!")));
+        addXP(xpAward, isFinal ? ("🎓 Yakuniy Imtihon a'lo darajada topşirildi!") : ("Bosqiç muvaffaqiyatli yakunlandi!"));
         triggerConfetti();
         playSound("badge");
     } else if (currentArenaGame.mode === "survival" && correct >= 5) {
-        addXP(correct * 5, currentLang === 'en' ? "Great score in Survival mode!" : (currentLang === 'ru' ? "Отличный результат в режиме выживания!" : "Survival öyinida ajoyib natija!"));
+        addXP(correct * 5, "Survival öyinida ajoyib natija!");
         triggerConfetti();
         playSound("badge");
     }

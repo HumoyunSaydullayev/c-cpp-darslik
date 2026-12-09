@@ -114,8 +114,7 @@
         }
         contentEl.innerHTML = html;
         if (headLabelEl) {
-            var uz = !(typeof currentLang !== "undefined" && (currentLang === "en" || currentLang === "ru"));
-            headLabelEl.textContent = t.result + (r.service ? " · " + (uz ? r.service + " " + t.via : t.via + " " + r.service) + " (GCC 13)" : "");
+            headLabelEl.textContent = t.result + (r.service ? " · " + r.service + " " + t.via + " (GCC 13)" : "");
         }
         if (badgeEl) { badgeEl.textContent = badge; badgeEl.className = "output-badge ce-badge " + cls; }
     }

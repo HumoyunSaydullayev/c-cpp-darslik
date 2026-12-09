@@ -306,17 +306,6 @@ body {
     flex-shrink: 0;
 }
 
-#langSelect {
-    padding: 6px 12px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-color);
-    background: var(--card-bg);
-    color: var(--text-color);
-    font-size: 0.84rem;
-    font-weight: 600;
-    cursor: pointer;
-    outline: none;
-}
 
 #themeToggle {
     background: var(--card-bg);
@@ -1664,11 +1653,6 @@ body {
         justify-content: center;
     }
 
-    #langSelect {
-        padding: 4px 5px;
-        font-size: 0.74rem;
-        max-width: 72px;
-    }
 
     #themeToggle {
         padding: 4px 6px;
@@ -4812,7 +4796,6 @@ html, body { overflow-x: clip; }
     .header-inner > * { flex-shrink: 1; min-width: 0; }
     .lang-view-selector { flex-shrink: 0; }
     .lang-tab-btn { padding: 4px 6px !important; }
-    #langSelect { width: 54px; padding: 6px 4px !important; font-size: .8rem; }
     #themeToggle { padding: 6px 8px !important; flex-shrink: 0; }
     .brand-logo { width: 28px !important; height: auto !important; }
 }

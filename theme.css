@@ -107,7 +107,7 @@ code, pre, kbd, .code-editor-body, .theory-formula-code, .output-box { font-fami
     font-weight: 800; letter-spacing: -.02em;
     background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-#langSelect, #themeToggle, .sidebar-toggle-btn {
+#themeToggle, .sidebar-toggle-btn {
     background: var(--card-bg); color: var(--text-color);
     border: 1px solid var(--border-color); border-radius: 10px;
 }
