@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="uz" id="htmlTag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Programming I (C & C++) - KIUT</title>
+    <link rel="icon" type="image/png" href="kiut-logo.png">
+    
+    <!-- Highlight.js Themes (Atom One Dark & Atom One Light) -->
+    <link id="hljsDark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link id="hljsLight" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-light.min.css" disabled>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/c.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/cpp.min.js"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="style.css?v=20261209a">
+    <link rel="stylesheet" href="theme.css?v=20261210b">
+    <link rel="stylesheet" href="design.css?v=20261210b">
+</head>
+<body>
+    <!-- W3SCHOOLS USLUBIDAGI TOZA VA IXCHAM HEADER -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-left">
+                <button class="sidebar-toggle-btn" id="sidebarToggleBtn" onclick="toggleSidebar()" aria-label="Mavzularni oçiş/yopiş" title="Mavzular menyusi">
+                    <span class="hamburger-icon">☰</span>
+                    <span class="sidebar-btn-label" id="sidebarBtnLabel" data-i18n="sidebarTopicsBtn">Mavzular</span>
+                </button>
+                <div class="nav-brand">
+                    <img src="kiut-logo.png" alt="KIUT" class="brand-logo">
+                    <div class="brand-title-group">
+                        <span class="brand-text" data-i18n="platformTitle">Programming I (C &amp; C++)</span>
+                        <span class="brand-subtext">Kimyo International University in Tashkent</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Markaziy til tanlash: C va C++ ko'rinishi -->
+            <div class="lang-view-selector">
+                <button class="lang-tab-btn active" id="btnModeC" onclick="setLanguageMode('c')">
+                    <span class="lang-badge c-badge">C</span>
+                    <span class="lang-label" id="lblModeC" data-i18n="modeCLabel">C tili (C99)</span>
+                </button>
+                <button class="lang-tab-btn" id="btnModeCpp" onclick="setLanguageMode('cpp')">
+                    <span class="lang-badge cpp-badge">C++</span>
+                    <span class="lang-label" id="lblModeCpp" data-i18n="modeCppLabel">C++ tili (C++20)</span>
+                </button>
+                <button class="lang-tab-btn" id="btnModeDual" onclick="setLanguageMode('dual')">
+                    <span class="lang-badge dual-badge">VS</span>
+                    <span class="lang-label" id="lblModeDual" data-i18n="compareBoth">Yonma-yon taqqoslaş</span>
+                </button>
+            </div>
+
+            <!-- Quiz Arena O'yin tugmasi va XP hisoblagichi -->
+            <div class="header-game-box">
+                <button class="btn-editor pg-open-btn" id="playgroundBtn" onclick="openPlayground()" title="C / C++ kodini yozib, onlayn kompilyatorda işga tuşiriş">
+                    🧪 <span class="pg-open-label">Kod maydoni</span>
+                </button>
+                <div class="arena-callout-hint" id="arenaCalloutHint" onclick="toggleQuizArena(true)" title="Quiz Arena öyiniga ötiş">
+                    <span class="callout-arrow">👉</span>
+                    <span class="callout-text" data-i18n="arenaCalloutText">Öyin şu yerda!</span>
+                </div>
+                <button class="quiz-arena-toggle-btn" id="quizArenaToggleBtn" onclick="toggleQuizArena()" title="C &amp; C++ Quiz Arena (Öyin rejimi)">
+                    <span class="arena-icon">🎮</span>
+                    <span class="arena-label" id="headerArenaLabel" data-i18n="quizArenaLabel">Quiz Arena</span>
+                    <span class="header-xp-chip">⭐ <span id="headerXpDisplay">0</span> XP</span>
+                </button>
+            </div>
+
+            <div class="nav-settings">
+
+
+                <button id="themeToggle" aria-label="Kun/Tun rejimi" title="Rejimni almaştiriş" onclick="toggleTheme()">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- W3SCHOOLS USLUBIDAGI 2-USTUNLI ASOSIY TUZILMA: CHAPDA SIDEBAR, O'NGDA ASOSIY MATN -->
+    <div class="app-layout">
+        
+        <!-- CHAP SIDEBAR (15 TA MODUL VA KICHIK MAVZULAR NAVIGATSIYASI) -->
+        <aside class="left-sidebar" id="leftSidebar" aria-label="Mavzular navigatsiyasi">
+            <div class="sidebar-header">
+                <div class="sidebar-search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="sidebarSearch" class="sidebar-search-input" placeholder="Mavzulardan qidiriş..." oninput="filterSidebarTopics(this.value)">
+                    <button id="clearSearchBtn" class="clear-search-btn" onclick="clearSidebarSearch()" style="display:none;" title="Tozalaş">✕</button>
+                </div>
+                <div class="sidebar-title-row">
+                    <span class="sidebar-section-title" id="sidebarSectionTitle" data-i18n="courseOutline">📚 Kurs Mundarijasi</span>
+                    <span class="sidebar-progress-badge" id="sidebarProgressBadge" data-i18n="modulesBadge">21 ta modul</span>
+                </div>
+            </div>
+
+            <!-- 15 ta Modul Akordeon Ro'yxati -->
+            <div class="sidebar-modules-list" id="modulesAccordion">
+                <!-- JavaScript orqali 21 ta modul va kichik darslar ro'yxati generatsiya qilinadi -->
+            </div>
+        </aside>
+
+        <!-- Mobil qurilmalar uchun fon pardasi -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+
+        <!-- ASOSIY O'QISH VA TAHLIL MAYDONI (MAIN READING STAGE) -->
+        <main class="main-content" id="mainContent">
+
+            <!-- W3SCHOOLS YUQORI NAVIGATSIYA (OLDINGI / KEYINGI) -->
+            <div class="topic-navigation-bar top-nav-bar">
+                <button class="nav-step-btn prev-btn" id="topPrevBtn" onclick="goToPrevTopic()" title="Oldingi mavzuga ötiş">
+                    <span class="nav-arrow">◄</span>
+                    <span class="nav-label" id="topPrevLabel">Oldingi mavzu</span>
+                </button>
+                <div class="topic-breadcrumb" id="topicBreadcrumb">
+                    <span class="breadcrumb-module" id="breadcrumbModule">Modul 1</span>
+                    <span class="breadcrumb-sep">/</span>
+                    <span class="breadcrumb-sub" id="breadcrumbSub">Sanoq sistemalari</span>
+                </div>
+                <button class="nav-step-btn next-btn" id="topNextBtn" onclick="goToNextTopic()" title="Keyingi mavzuga ötiş">
+                    <span class="nav-label" id="topNextLabel">Keyingi mavzu</span>
+                    <span class="nav-arrow">►</span>
+                </button>
+            </div>
+
+            <!-- Mavzu haqida ma'lumot kartasi -->
+            <div class="topic-info-card" id="topicInfoCard">
+                <div class="topic-info-header">
+                    <div class="topic-title-area">
+                        <span class="topic-badge" id="topicModuleBadge">Modul 1</span>
+                        <h2 id="currentTopicTitle">Yuklanmoqda...</h2>
+                    </div>
+                    <div class="nav-breadcrumb-sub" id="currentSubtopicPill"></div>
+                </div>
+                <p id="currentTopicDesc" class="topic-description"></p>
+
+                <!-- Maxsus "Nima uchun kerak?" tushuntirish bloki -->
+                <div class="why-needed-box" id="whyNeededBox">
+                    <div class="why-needed-header">
+                        <span class="why-icon">💡</span>
+                        <span class="why-badge" id="whyBadge" data-i18n="whyBadge">Mohiyat</span>
+                        <strong data-i18n="whyTitle">Nima uçun kerak? Real dunyodagi mohiyati:</strong>
+                    </div>
+                    <p id="currentWhyNeeded" class="why-needed-text"></p>
+                </div>
+            </div>
+
+            <!-- ASOSIY NAZARIYA VA SINTAKSIS QOIDALARI (BITTA SAHIFADA TO'LIQ) -->
+            <div class="theory-main-card" id="theoryMainCard">
+                <div class="theory-card-header">
+                    <div class="theory-title-group">
+                        <span class="theory-icon">📖</span>
+                        <h3 class="theory-card-title" id="theoryCardTitle" data-i18n="theoryTitle">Nazariya &amp; Sintaksis qoidalari</h3>
+                    </div>
+                    <span class="theory-badge" id="theoryBadge" data-i18n="theoryBadge">Mohiyat &amp; Qoidalar</span>
+                </div>
+                <div class="theory-card-body" id="theoryCardBody">
+                    <!-- JavaScript orqali formula shabloni va qoidalar to'ldiriladi -->
+                </div>
+            </div>
+
+            <!-- ASCII Jadvali Rasm Kartasi (2-modulda ko'rsatiladi) -->
+            <div class="ascii-banner-card" id="asciiBannerCard" style="display: none;">
+                <div class="ascii-banner-header">
+                    <div class="ascii-banner-title">
+                        <span id="asciiBannerTitleText" data-i18n="asciiBannerTitle">📊 Standart ASCII Jadvali (Standard ASCII Table - KIUT Computer Science)</span>
+                    </div>
+                    <button class="btn-zoom-ascii" onclick="openImageZoom('ascii-table.png', 'Standart ASCII Jadvali (0 - 127)')" title="Kattalaştiriş va töliq köriş">
+                        🔍 Kattalaştiriş
+                    </button>
+                </div>
+                <div class="ascii-img-wrapper" onclick="openImageZoom('ascii-table.png', 'Standart ASCII Jadvali (0 - 127)')" title="Kattalaştiriş uçun bosing">
+                    <img src="ascii-table.png" alt="Standard ASCII Table" class="ascii-img">
+                </div>
+            </div>
+
+            <!-- W3SCHOOLS USLUBIDAGI AMALIY MISOLLAR (C, C++ YOKI YONMA-YON TAQQOSLASH) -->
+            <div class="example-section" id="examplesContainer">
+                <!-- JavaScript orqali kodlar, konsol natijasi va satrma-satr tahlil joylanadi -->
+            </div>
+
+            <!-- Keng tarqalgan xatolar va eslatmalar (Common Pitfalls) -->
+            <div class="pitfalls-card" id="pitfallsCard">
+                <div class="pitfalls-header">
+                    <span class="pitfalls-icon">⚠️</span>
+                    <span class="pitfalls-badge" id="pitfallsBadge" data-i18n="pitfallsBadge">Ehtiyot böling</span>
+                    <h3 data-i18n="pitfallsTitle">Keng tarqalgan xatolar va Eslatmalar (Common Pitfalls)</h3>
+                </div>
+                <ul class="pitfalls-list" id="pitfallsList">
+                    <!-- JS dinamik joylaydi -->
+                </ul>
+                <div class="pitfalls-note-footer" id="pitfallsNoteFooter" data-i18n="pitfallsFooter">
+                    💡 Uşbu qoidalarga amal qiliş kodingizdagi xotira xatolari, çeksiz sikllar va noaniq xatti-harakatlarning (Undefined Behavior) oldini oladi.
+                </div>
+            </div>
+
+            <!-- W3SCHOOLS INTERAKTIV MASHQLAR (EXERCISES) BLOKI -->
+            <div class="topic-exercise-section" id="topicExerciseSection">
+                <!-- Dinamik generatsiya qilinadi (script.js -> renderTopicExercise) -->
+            </div>
+
+            <!-- W3SCHOOLS QUYI NAVIGATSIYA (OLDINGI / KEYINGI) -->
+            <div class="topic-navigation-bar bottom-nav-bar">
+                <button class="nav-step-btn prev-btn" id="bottomPrevBtn" onclick="goToPrevTopic()" title="Oldingi mavzuga ötiş">
+                    <span class="nav-arrow">◄</span>
+                    <span class="nav-label" id="bottomPrevLabel">Oldingi mavzu</span>
+                </button>
+                <button class="nav-step-btn next-btn" id="bottomNextBtn" onclick="goToNextTopic()" title="Keyingi mavzuga ötiş">
+                    <span class="nav-label" id="bottomNextLabel">Keyingi mavzu</span>
+                    <span class="nav-arrow">►</span>
+                </button>
+            </div>
+
+        </main>
+
+        <!-- TO'LIQ QUIZ ARENA O'YIN MAYDONI (GAME VIEW) -->
+        <section class="quiz-arena-view" id="quizArenaView" style="display: none;" aria-label="Quiz Arena Öyin Rejimi">
+            <!-- Dinamik generatsiya qilinadi (script.js -> renderQuizArena) -->
+        </section>
+    </div>
+
+    <!-- FOOTER QISMI (MUALLIF VA IJTIMOIY TARMOQLAR) -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- 1-ustun: Muallif va platforma haqida -->
+            <div class="footer-col footer-author-info">
+                <div class="footer-brand">
+                    <img src="kiut-logo.png" alt="KIUT" class="brand-logo footer-logo">
+                    <span class="brand-text">Programming I (C &amp; C++)</span>
+                </div>
+                <h3 class="author-name">Humoyun Saydullayev</h3>
+                <p class="author-bio" id="footerAuthorBio">
+                    Öqituvçi &amp; Dasturiy ta'minot muhandisi. C va C++ dasturlaş tillari, tizimli dasturlaş hamda algoritmlar böyiça töliq 1-semestr öquv qöllanmasi muallifi.
+                </p>
+                <div class="author-org">
+                    <span>🏛️ Kimyo International University in Tashkent (KIUT)</span>
+                </div>
+                <a class="ft-sister" href="https://humoyunsaydullayev.github.io/python-darslik/" target="_blank" rel="noopener">
+                    <span class="ft-sister-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><path d="M10 11.5l5 4.5-5 4.5" stroke="#ffc933" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg></span>
+                    <span><b>Python Darslik →</b><small>Programming with Python kursi: interaktiv darslar va testlar</small></span>
+                </a>
+            </div>
+
+            <!-- 2-ustun: Kurs böğlimlari -->
+            <div class="footer-col footer-links-col">
+                <h4 class="footer-title" id="footerQuickTitle">Kurs böğlimlari</h4>
+                <ul class="footer-links-list">
+                    <li class="ft-group">Asoslar</li>
+                    <li><a href="#" onclick="selectModule('module_01'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🔢 Sanoq sistemalari va ASCII</a></li>
+                    <li><a href="#" onclick="selectModule('module_03'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🧭 Algoritmlar va blok-sxemalar</a></li>
+                    <li class="ft-group">C va C++ asoslari</li>
+                    <li><a href="#" onclick="selectModule('module_04'); window.scrollTo({top:0, behavior:'smooth'}); return false;">💻 Dasturlaşga kiriş</a></li>
+                    <li><a href="#" onclick="selectModule('module_07'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🔀 Şartlar va sikllar</a></li>
+                    <li><a href="#" onclick="selectModule('module_10'); window.scrollTo({top:0, behavior:'smooth'}); return false;">📊 Massivlar va matritsalar</a></li>
+                    <li><a href="#" onclick="selectModule('module_12'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🎯 Körsatkiçlar va funksiyalar</a></li>
+                    <li class="ft-group">C tili: çuqurlaştirilgan</li>
+                    <li><a href="#" onclick="selectModule('module_16'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🧱 Strukturalar</a></li>
+                    <li><a href="#" onclick="selectModule('module_17'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🧠 Dinamik xotira</a></li>
+                    <li><a href="#" onclick="selectModule('module_18'); window.scrollTo({top:0, behavior:'smooth'}); return false;">📁 Fayllar</a></li>
+                    <li class="ft-group">C++ va OOP</li>
+                    <li><a href="#" onclick="selectModule('module_19'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🏛️ Klass va obyekt</a></li>
+                    <li><a href="#" onclick="selectModule('module_20'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🧬 Meros va polimorfizm</a></li>
+                    <li><a href="#" onclick="selectModule('module_21'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🧰 Şablonlar va STL</a></li>
+                    <li class="ft-group">Vositalar</li>
+                    <li><a href="#/kod">🧪 Kod maydoni (onlayn kompilyator)</a></li>
+                    <li><a href="#" onclick="toggleQuizArena(true); return false;">🎮 Quiz Arena va yakuniy imtihon</a></li>
+                </ul>
+            </div>
+
+            <!-- 3-ustun: Ijtimoiy tarmoqlar va bog'lanish -->
+            <div class="footer-col footer-social-col">
+                <h4 class="footer-title" id="footerSocialTitle">Boğlaniş va Ijtimoiy Tarmoqlar</h4>
+                <p class="footer-social-desc" id="footerSocialDesc">
+                    Savol, taklif va mulohazalar uçun quyidagi tarmoqlar orqali boğlanişingiz mumkin:
+                </p>
+                <div class="footer-social-grid">
+                    <a href="https://t.me/khumoyun_saydullayev" target="_blank" rel="noopener noreferrer" class="social-link-card telegram" title="Telegram orqali yoziş">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                        </svg>
+                        <span>Telegram: @khumoyun_saydullayev</span>
+                    </a>
+                    <a href="https://github.com/HumoyunSaydullayev" target="_blank" rel="noopener noreferrer" class="social-link-card github" title="GitHub profil">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/>
+                        </svg>
+                        <span>GitHub: HumoyunSaydullayev</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/khumoyun-saydullaev" target="_blank" rel="noopener noreferrer" class="social-link-card linkedin" title="LinkedIn profil">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 1 0 0-3.28 1.64 1.64 0 0 0 0 3.28m1.4 9.74v-8.37H5.06v8.37h2.8z"/>
+                        </svg>
+                        <span>LinkedIn: khumoyun-saydullaev</span>
+                    </a>
+                    <a href="mailto:humoyunsaydullayev7@gmail.com" class="social-link-card email" title="Elektron poçta orqali yoziş">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        <span>humoyunsaydullayev7@gmail.com</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pastki Copyright qatori -->
+        <div class="footer-bottom">
+            <div class="footer-bottom-container">
+                <p class="copyright-text">
+                    &copy; 2026 <strong>Humoyun Saydullayev</strong>
+                </p>
+                <p class="footer-credit">
+                    Programming I (C &amp; C++) — interaktiv darslik · Kimyo International University in Tashkent
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TO'LIQ EKRANLI RASM ZOOM MODALI ==================== -->
+    <div class="image-zoom-overlay" id="imageZoomOverlay" style="display: none;" onclick="closeImageZoom()">
+        <div class="image-zoom-box" onclick="event.stopPropagation()">
+            <div class="image-zoom-header">
+                <span class="image-zoom-title" id="imageZoomTitle">Standart ASCII Jadvali</span>
+                <div class="image-zoom-actions">
+                    <a href="ascii-table.png" download="KIUT_Standard_ASCII_Table.png" class="btn-zoom-action" title="Rasmni yuklab oliş">
+                        📥 Yuklab oliş
+                    </a>
+                    <button class="btn-zoom-action" onclick="closeImageZoom()" title="Yopiş">
+                        ✕ Yopiş
+                    </button>
+                </div>
+            </div>
+            <div class="image-zoom-body">
+                <img src="" id="imageZoomImg" alt="Kattalaştirilgan rasm">
+            </div>
+        </div>
+    </div>
+
+    <script src="course-data.js?v=20261210b"></script>
+    <script src="quiz-data.js?v=20261210a"></script>
+    <script src="examples-tools.js?v=20261209a"></script>
+    <script src="exercises-data.js?v=20261210a"></script>
+    <script src="compiler.js?v=20261209c"></script>
+    <script src="runner-ui.js?v=20261210a"></script>
+    <script src="script.js?v=20261210e"></script>
+</body>
+</html>

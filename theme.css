@@ -1,0 +1,292 @@
+/* =====================================================================
+   YANGI DIZAYN QATLAMI (2026-12)
+   style.css dan keyin ulanadi. DSA sayti bilan bir xil ranglar tizimi.
+   ===================================================================== */
+:root {
+    --bg-color: #f4f6fb;
+    --sidebar-bg: rgba(255, 255, 255, .78);
+    --header-bg: rgba(255, 255, 255, .82);
+    --card-bg: #ffffff;
+    --border-color: #e3e7f1;
+    --border-subtle: #eef1f7;
+    --text-color: #111827;
+    --text-muted: #5b6478;
+    --text-subtle: #8a93a8;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-light: #eef0ff;
+    --primary-border: #c7cbff;
+    --success: #059669;
+    --success-hover: #047857;
+    --success-light: #ecfdf5;
+    --warning: #d97706;
+    --warning-light: #fffbeb;
+    --danger: #e11d48;
+    --danger-light: #fff1f2;
+    --code-bg: #fbfcfe;
+    --code-header-bg: #f5f7fb;
+    --code-border: #e3e7f1;
+    --terminal-bg: #0d1324;
+    --terminal-header-bg: #151d33;
+    --terminal-border: #222c47;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px rgba(17, 24, 39, .04);
+    --shadow-md: 0 1px 2px rgba(17, 24, 39, .04), 0 8px 24px -12px rgba(30, 27, 75, .14);
+    --shadow-lg: 0 2px 4px rgba(17, 24, 39, .05), 0 18px 36px -14px rgba(30, 27, 75, .22);
+    --grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --ring: 0 0 0 3px rgba(79, 70, 229, .22);
+    --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+}
+
+[data-theme="dark"] {
+    --bg-color: #0a0f1e;
+    --sidebar-bg: rgba(12, 18, 36, .78);
+    --header-bg: rgba(12, 18, 36, .82);
+    --card-bg: #111a2e;
+    --border-color: #222c47;
+    --border-subtle: #1a2340;
+    --text-color: #e7ebf5;
+    --text-muted: #9aa4bd;
+    --text-subtle: #6f7a95;
+    --primary: #8b93ff;
+    --primary-hover: #a5abff;
+    --primary-light: rgba(139, 147, 255, .13);
+    --primary-border: rgba(139, 147, 255, .35);
+    --success: #34d399;
+    --success-hover: #10b981;
+    --success-light: rgba(52, 211, 153, .12);
+    --warning: #fbbf24;
+    --warning-light: rgba(251, 191, 36, .1);
+    --danger: #fb7185;
+    --danger-light: rgba(251, 113, 133, .12);
+    --code-bg: #0d1426;
+    --code-header-bg: #131b31;
+    --code-border: #222c47;
+    --code-text: #c9d1e3;
+    --terminal-bg: #070b16;
+    --terminal-header-bg: #0f1527;
+    --terminal-border: #1c2540;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+    --shadow-md: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px -14px rgba(0, 0, 0, .6);
+    --shadow-lg: 0 2px 4px rgba(0, 0, 0, .35), 0 18px 36px -14px rgba(0, 0, 0, .7);
+    --grad: linear-gradient(135deg, #5b5bf0 0%, #8b5cf6 100%);
+    --ring: 0 0 0 3px rgba(139, 147, 255, .3);
+}
+
+/* ---------- Asos ---------- */
+body {
+    font-family: var(--font);
+    background-color: var(--bg-color);
+    background-image:
+        radial-gradient(900px 500px at -10% -10%, rgba(99, 102, 241, .10), transparent 60%),
+        radial-gradient(800px 500px at 110% 0%, rgba(14, 165, 233, .08), transparent 60%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -.005em;
+}
+[data-theme="dark"] body {
+    background-image:
+        radial-gradient(900px 500px at -10% -10%, rgba(99, 102, 241, .16), transparent 60%),
+        radial-gradient(800px 500px at 110% 0%, rgba(139, 92, 246, .10), transparent 60%);
+}
+::selection { background: rgba(99, 102, 241, .25); }
+code, pre, kbd, .code-editor-body, .theory-formula-code, .output-box { font-family: var(--mono) !important; }
+
+/* ---------- Sarlavha va sidebar ---------- */
+.site-header, .left-sidebar, .sidebar-header {
+    background: var(--header-bg) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+    border-color: var(--border-color) !important;
+}
+.left-sidebar { background: var(--sidebar-bg) !important; }
+.brand-text {
+    font-weight: 800; letter-spacing: -.02em;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+#langSelect, #themeToggle, .sidebar-toggle-btn {
+    background: var(--card-bg); color: var(--text-color);
+    border: 1px solid var(--border-color); border-radius: 10px;
+}
+.sidebar-search-input {
+    background: var(--card-bg) !important; border: 1px solid var(--border-color) !important; border-radius: 10px !important; color: var(--text-color) !important;
+}
+.sidebar-search-input:focus { border-color: var(--primary) !important; box-shadow: var(--ring) !important; }
+.module-toggle-btn { border-radius: 10px; transition: background .15s, color .15s; }
+.module-toggle-btn:hover { background: var(--primary-light); }
+.sidebar-module-item.active > .module-toggle-btn { background: var(--primary-light); color: var(--primary); }
+.subtopic-nav-btn { border-radius: 8px; }
+.subtopic-nav-btn.active::before { background: var(--grad) !important; }
+.sidebar-progress-badge, .topic-badge { background: var(--primary-light) !important; color: var(--primary) !important; border: 1px solid var(--primary-border) !important; }
+
+/* ---------- Kartalar ---------- */
+.topic-info-card, .theory-main-card, .example-card, .w3-exercise-card, .pitfalls-card, .learn-bar, .ascii-banner-card,
+.arena-level-card, .arena-track-section, .arena-player-profile, .in-game-question-card, .run-summary-card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-md) !important;
+}
+.topic-info-card { position: relative; overflow: hidden; }
+.topic-info-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--grad); }
+.topic-info-card h1, .topic-info-card h2, .example-title, .theory-card-title { letter-spacing: -.02em; }
+.arena-level-card { transition: transform .2s ease, box-shadow .2s ease; }
+.arena-level-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg) !important; }
+.why-needed-box, .explanation-box, .theory-formula-box, .theory-points-box {
+    border-radius: var(--radius-md) !important;
+}
+
+/* ---------- Kod va terminal ---------- */
+.code-editor-box { border-radius: var(--radius-md) !important; overflow: hidden; border-color: var(--code-border) !important; }
+.code-editor-header { background: var(--code-header-bg) !important; border-color: var(--code-border) !important; }
+.output-box { border-radius: var(--radius-md) !important; }
+[data-theme="dark"] .hljs-comment, [data-theme="dark"] .hljs-quote { color: #8b95ab !important; }
+
+/* ---------- Tugmalar ---------- */
+.nav-step-btn, .btn-editor, .btn-ex-secondary, .btn-summary-outline, .btn-summary-secondary, .btn-exit-game {
+    border-radius: 10px !important;
+    background: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-color) !important;
+    transition: transform .15s, border-color .15s, color .15s, background .15s;
+}
+.nav-step-btn:hover:not(:disabled), .btn-editor:hover, .btn-ex-secondary:hover, .btn-summary-outline:hover, .btn-summary-secondary:hover, .btn-exit-game:hover {
+    border-color: var(--primary) !important; color: var(--primary) !important; background: var(--primary-light) !important; transform: translateY(-1px);
+}
+.btn-ex-submit, .btn-ingame-submit, .btn-play-level, .btn-summary-primary, .btn-auth-submit, .btn-modal-done, .btn-next-question {
+    background: var(--grad) !important; color: #fff !important; border: 0 !important;
+    border-radius: 10px !important; box-shadow: 0 6px 14px -6px rgba(79, 70, 229, .55);
+    transition: transform .15s, filter .2s;
+}
+.btn-ex-submit:hover, .btn-ingame-submit:hover, .btn-play-level:hover, .btn-summary-primary:hover, .btn-auth-submit:hover, .btn-modal-done:hover, .btn-next-question:hover {
+    transform: translateY(-1px); filter: brightness(1.06);
+}
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: none; box-shadow: var(--ring) !important; }
+
+/* ---------- Quiz Arena ---------- */
+.in-game-choice-btn { border-radius: 12px !important; transition: transform .15s, border-color .15s, background .15s; }
+.in-game-choice-btn:not(.is-correct-choice):not(.is-wrong-choice):hover { border-color: var(--primary) !important; transform: translateY(-1px); }
+.arena-track-tab-btn.active, .lang-tab-btn.active { box-shadow: 0 0 0 2px var(--primary) inset; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation-duration: .01ms !important; }
+}
+
+/* Tungi rejimda brauzerning öz elementlari (scrollbar, select) ham qorong'i bölsin */
+[data-theme="dark"] { color-scheme: dark; }
+
+/* Tungi rejimda töğri / notöğri javob kartalari (oldin och pushti / yaşil fon edi) */
+[data-theme="dark"] .in-game-choice-btn.is-wrong-choice { background: rgba(225, 29, 72, .14) !important; border-color: #e11d48 !important; }
+[data-theme="dark"] .in-game-choice-btn.is-wrong-choice .choice-text { color: #fecdd3 !important; }
+[data-theme="dark"] .in-game-choice-btn.is-wrong-choice .choice-letter { background: #e11d48 !important; color: #fff !important; }
+[data-theme="dark"] .in-game-choice-btn.is-correct-choice { background: rgba(16, 185, 129, .14) !important; border-color: #10b981 !important; }
+[data-theme="dark"] .in-game-choice-btn.is-correct-choice .choice-text { color: #a7f3d0 !important; }
+[data-theme="dark"] .in-game-choice-btn.is-correct-choice .choice-letter { background: #059669 !important; color: #fff !important; }
+[data-theme="dark"] .track-pill-badge.pill-c { color: #93c5fd !important; }
+
+/* ===== 2026-12 yangilanişi ===== */
+/* hidden atributi display:flex/grid qoidalaridan ustun tursin */
+[hidden] { display: none !important; }
+
+/* Mavzu maşqlari orasida joy */
+.topic-exercise-section .w3-exercise-card + .w3-exercise-card { margin-top: 18px; }
+
+/* Modul oxiridagi "Modul testi" bloki */
+.module-test-cta {
+    margin-top: 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    padding: 18px 22px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+}
+.module-test-cta h3 { margin: 0 0 4px; font-size: 1.05rem; color: var(--text-color); }
+.module-test-cta p { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
+.module-test-cta .module-test-btn { white-space: nowrap; }
+@media (max-width: 600px) {
+    .module-test-cta { flex-direction: column; align-items: stretch; }
+    .module-test-cta .module-test-btn { width: 100%; white-space: normal; }
+}
+.sidebar-no-results { padding: 14px 16px; color: var(--text-muted); font-size: 0.9rem; text-align: center; }
+/* Böş joyli kod kiçik ekranda satr ortasidan bölinmasin — yon tomonga suriladi */
+.exercise-code-editor pre { overflow-x: auto; }
+.exercise-code-editor pre code.nohighlight { white-space: pre !important; }
+
+/* ===== Tahrirlanadigan kod oynasi + onlayn kompilyator (runner-ui.js) ===== */
+.code-editor-body.ce-body { padding: 0 !important; overflow-x: auto; min-height: 0; }
+.ce-code { position: relative; min-width: 100%; width: max-content; }
+.ce-code .ce-pre, .ce-code .ce-pre code, .ce-code .ce-ta {
+    font-family: var(--mono) !important;
+    font-size: 0.92rem !important;
+    line-height: 1.6 !important;
+    letter-spacing: 0 !important;
+    tab-size: 4;
+    white-space: pre !important;
+    word-wrap: normal !important;
+}
+.ce-code .ce-pre { margin: 0; padding: 16px 20px; pointer-events: none; min-height: 72px; }
+.ce-code .ce-pre code { padding: 0 !important; background: transparent !important; display: block; }
+.ce-code .ce-ta {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    margin: 0; padding: 16px 20px; border: 0; outline: none; resize: none; overflow: hidden;
+    background: transparent; color: transparent; -webkit-text-fill-color: transparent;
+    caret-color: var(--primary);
+}
+.ce-code .ce-ta::selection { background: rgba(99, 102, 241, .28); -webkit-text-fill-color: transparent; }
+.code-editor-box:focus-within { box-shadow: 0 0 0 2px var(--primary-light), 0 0 0 3px var(--primary); }
+
+.btn-editor.ce-run { background: #10b981; border-color: #10b981; color: #fff; }
+.btn-editor.ce-run:hover { background: #059669; border-color: #059669; color: #fff; }
+.btn-editor.ce-run:disabled { opacity: .75; cursor: progress; }
+
+.ce-stdin { margin-top: 10px; padding: 10px 14px; background: var(--terminal-bg); border: 1px solid var(--terminal-border, #1f2a44); border-radius: var(--radius-sm, 8px); }
+.ce-stdin label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: .03em; color: var(--terminal-muted, #8796b3); margin-bottom: 6px; }
+.ce-stdin textarea {
+    width: 100%; box-sizing: border-box; resize: vertical; min-height: 44px;
+    font-family: var(--mono); font-size: 0.88rem; line-height: 1.5;
+    background: rgba(255,255,255,.04); color: var(--terminal-text, #e6edf7);
+    border: 1px solid var(--terminal-border, #1f2a44); border-radius: 6px; padding: 6px 10px;
+}
+.ce-stdin textarea:focus { outline: none; border-color: var(--primary); }
+
+.output-badge.ce-badge.idle { background: rgba(148,163,184,.12); color: var(--terminal-muted, #94a3b8); border-color: rgba(148,163,184,.3); }
+.output-badge.ce-badge.err { background: rgba(239,68,68,.14); color: #f87171; border-color: rgba(239,68,68,.35); }
+.output-content .ce-err { color: #f87171; }
+.output-content .ce-warn { color: #fbbf24; }
+.output-content .ce-muted { color: var(--terminal-muted, #8796b3); font-style: italic; }
+
+/* Kod maydoni (playground) */
+.pg-overlay { position: fixed; inset: 0; z-index: 3000; background: rgba(8, 12, 24, .6); backdrop-filter: blur(3px);
+    display: flex; align-items: flex-start; justify-content: center; padding: 4vh 16px; overflow-y: auto; }
+.pg-box { width: min(980px, 100%); background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 18px 20px 20px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.pg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pg-title { margin: 0; font-size: 1.15rem; color: var(--text-color); }
+.pg-hint { margin: 6px 0 14px; color: var(--text-muted); font-size: 0.9rem; }
+.pg-editor .ce-code .ce-pre { min-height: 300px; }
+.pg-langs { gap: 6px !important; }
+.pg-lang { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-color); background: transparent; color: var(--text-muted); font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+.pg-lang.active { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+body.pg-open { overflow: hidden; }
+.pg-open-btn { white-space: nowrap; }
+
+@media (max-width: 768px) {
+    .ce-code .ce-pre, .ce-code .ce-pre code, .ce-code .ce-ta { font-size: 0.82rem !important; line-height: 1.55 !important; }
+    .ce-code .ce-pre, .ce-code .ce-ta { padding: 12px 14px; }
+    .pg-overlay { padding: 0; }
+    .pg-box { border-radius: 0; min-height: 100%; padding: 14px; }
+    .pg-editor .ce-code .ce-pre { min-height: 220px; }
+    .code-editor-header { flex-wrap: wrap; gap: 8px; }
+}
+@media (max-width: 1100px) { .pg-open-btn .pg-open-label { display: none; } }
+
+/* Sidebar böğlimlari (C asoslari / C çuqur / C++ va OOP) */
+.sidebar-group-title {
+    margin: 14px 6px 6px; padding: 0 6px;
+    font-size: 0.7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--text-muted);
+}
+.sidebar-group-title:first-child { margin-top: 4px; }

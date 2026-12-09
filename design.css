@@ -1,0 +1,318 @@
+/* =====================================================================
+   PYTHON DARSLIGI USLUBIDAGI DIZAYN (2026-12-10)
+   theme.css dan keyin ulanadi. Ranglar, şriftlar va komponentlar
+   "Python Darslik" sayti bilan bir oila bölib körinişi uçun.
+   ===================================================================== */
+:root {
+    --bg-color: #f6f3ec;
+    --bg-soft: #efeadf;
+    --sidebar-bg: #f6f3ec;
+    --header-bg: rgba(246, 243, 236, .86);
+    --card-bg: #ffffff;
+    --surface-2: #fbf9f4;
+    --border-color: #e4ddcf;
+    --border-subtle: #ece6da;
+    --line-strong: #d3cab8;
+    --text-color: #17202d;
+    --text-muted: #667185;
+    --text-subtle: #8a8f9c;
+    --primary: #2d5ea8;
+    --primary-hover: #1f4a8a;
+    --primary-light: #e3ecf8;
+    --primary-border: #bcd0ee;
+    --accent: #ffc933;
+    --accent-soft: #fff3cc;
+    --success: #17895c;
+    --success-hover: #12704b;
+    --success-light: #dff3ea;
+    --warning: #b7791f;
+    --warning-light: #fdf0d5;
+    --danger: #c9383f;
+    --danger-light: #fbe4e4;
+    /* Kod oynalari ikkala rejimda ham töq (Python saytidagi kabi) */
+    --code-bg: #0f1726;
+    --code-header-bg: #172136;
+    --code-border: #24304a;
+    --code-text: #dbe4f3;
+    --terminal-bg: #0b121f;
+    --terminal-header-bg: #111a2a;
+    --terminal-border: #24304a;
+    --terminal-text: #dbe4f3;
+    --terminal-muted: #8796b3;
+    --radius-sm: 9px;
+    --radius-md: 12px;
+    --radius-lg: 14px;
+    --shadow-sm: 0 1px 2px rgba(23, 32, 45, .06);
+    --shadow-md: 0 1px 2px rgba(23, 32, 45, .05), 0 8px 24px -12px rgba(23, 32, 45, .18);
+    --shadow-lg: 0 2px 6px rgba(23, 32, 45, .06), 0 24px 48px -20px rgba(23, 32, 45, .28);
+    --grad: linear-gradient(0deg, #2d5ea8, #2d5ea8);
+    --ring: 0 0 0 3px rgba(45, 94, 168, .25);
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+[data-theme="dark"] {
+    --bg-color: #0c111b;
+    --bg-soft: #111827;
+    --sidebar-bg: #0c111b;
+    --header-bg: rgba(12, 17, 27, .86);
+    --card-bg: #131b29;
+    --surface-2: #162032;
+    --border-color: #222e42;
+    --border-subtle: #1b2537;
+    --line-strong: #2e3c55;
+    --text-color: #e8edf5;
+    --text-muted: #8b97ab;
+    --text-subtle: #6c778b;
+    --primary: #6b9cf0;
+    --primary-hover: #9cbdf6;
+    --primary-light: #1a2944;
+    --primary-border: #2c4470;
+    --accent: #ffcf4d;
+    --accent-soft: #2e2716;
+    --success: #3ccf91;
+    --success-hover: #5fdca7;
+    --success-light: #12302a;
+    --warning: #f2b84b;
+    --warning-light: #33281a;
+    --danger: #ff6b6b;
+    --danger-light: #3a1c22;
+    --code-bg: #0a0f19;
+    --code-header-bg: #111a2a;
+    --code-border: #1c2740;
+    --terminal-bg: #070b13;
+    --terminal-header-bg: #0d1420;
+    --terminal-border: #1c2740;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+    --shadow-md: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px -14px rgba(0, 0, 0, .6);
+    --shadow-lg: 0 2px 6px rgba(0, 0, 0, .3), 0 24px 48px -20px rgba(0, 0, 0, .7);
+    --grad: linear-gradient(0deg, #6b9cf0, #6b9cf0);
+    --ring: 0 0 0 3px rgba(107, 156, 240, .3);
+}
+
+/* ---------- Asos ---------- */
+body {
+    background: var(--bg-color) !important;
+    background-image: none !important;
+    color: var(--text-color);
+    font-family: var(--font);
+    font-size: 16px;
+    letter-spacing: 0;
+}
+[data-theme="dark"] body { background-image: none !important; }
+::selection { background: var(--accent); color: #17202d; }
+h1, h2, h3, .topic-main-title, .example-title, .theory-card-title, .exercise-card-title,
+.arena-hero-title, .pg-title, .brand-text, .level-title-text {
+    font-family: var(--display) !important;
+    letter-spacing: -.02em;
+}
+
+/* ---------- Sarlavha paneli ---------- */
+.site-header {
+    background: var(--header-bg) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    box-shadow: none !important;
+}
+.brand-text {
+    background: none !important;
+    -webkit-background-clip: border-box !important; background-clip: border-box !important;
+    color: var(--text-color) !important;
+    font-weight: 800 !important;
+}
+.brand-subtext { color: var(--text-muted) !important; }
+.brand-logo { border-radius: 8px; }
+#themeToggle, .sidebar-toggle-btn {
+    background: var(--card-bg) !important; color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important; border-radius: 10px !important;
+    box-shadow: none !important;
+}
+#themeToggle:hover, .sidebar-toggle-btn:hover { border-color: var(--primary) !important; color: var(--primary) !important; }
+
+/* C / C++ / VS rejim tugmalari — segmentli boşqaruv */
+.lang-view-selector {
+    background: var(--bg-soft) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    padding: 3px !important;
+    box-shadow: none !important;
+}
+.lang-tab-btn {
+    border-radius: 9px !important; border: 0 !important;
+    background: transparent !important; color: var(--text-muted) !important;
+    box-shadow: none !important;
+}
+.lang-tab-btn:hover { color: var(--text-color) !important; }
+.lang-tab-btn.active {
+    background: var(--card-bg) !important; color: var(--text-color) !important;
+    box-shadow: var(--shadow-sm), 0 0 0 1px var(--border-color) !important;
+}
+.lang-badge { border-radius: 6px !important; box-shadow: none !important; }
+.c-badge { background: #2d5ea8 !important; color: #fff !important; }
+.cpp-badge { background: #6d4bc2 !important; color: #fff !important; }
+.dual-badge { background: var(--accent) !important; color: #17202d !important; }
+
+/* Quiz Arena va XP */
+.quiz-arena-toggle-btn {
+    background: var(--text-color) !important; color: var(--bg-color) !important;
+    border: 0 !important; border-radius: 10px !important; box-shadow: none !important;
+}
+.quiz-arena-toggle-btn:hover { filter: brightness(1.15); transform: none !important; }
+.header-xp-chip { background: var(--accent) !important; color: #17202d !important; border: 0 !important; border-radius: 999px !important; }
+.arena-callout-hint { display: none !important; }
+.pg-open-btn { background: var(--card-bg) !important; }
+
+/* ---------- Chap panel ---------- */
+.left-sidebar {
+    background: var(--sidebar-bg) !important;
+    border-right: 1px solid var(--border-color) !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.sidebar-header { background: transparent !important; border-color: var(--border-color) !important; }
+.sidebar-search-input { background: var(--card-bg) !important; border-color: var(--border-color) !important; }
+.sidebar-section-title { color: var(--text-color) !important; font-family: var(--display); }
+.sidebar-progress-badge { background: var(--accent-soft) !important; color: var(--warning) !important; border: 1px solid transparent !important; }
+[data-theme="dark"] .sidebar-progress-badge { color: var(--accent) !important; }
+.sidebar-group-title { color: var(--text-subtle) !important; }
+.module-toggle-btn { color: var(--text-color) !important; background: transparent !important; }
+.module-toggle-btn:hover { background: var(--bg-soft) !important; }
+.sidebar-module-item.active > .module-toggle-btn { background: var(--primary-light) !important; color: var(--primary) !important; }
+.subtopic-nav-btn { color: var(--text-muted) !important; background: transparent !important; }
+.subtopic-nav-btn:hover { color: var(--text-color) !important; background: var(--bg-soft) !important; }
+.subtopic-nav-btn.active { color: var(--primary) !important; background: var(--card-bg) !important; box-shadow: 0 0 0 1px var(--border-color); font-weight: 600; }
+.subtopic-nav-btn.active::before { background: var(--accent) !important; }
+
+/* ---------- Kartalar ---------- */
+.topic-info-card, .theory-main-card, .example-card, .w3-exercise-card, .pitfalls-card, .learn-bar, .ascii-banner-card,
+.arena-level-card, .arena-track-section, .arena-player-profile, .in-game-question-card, .run-summary-card, .module-test-cta {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-md) !important;
+}
+.topic-info-card::before { background: var(--accent) !important; height: 5px !important; }
+.topic-badge, .module-badge { background: var(--accent-soft) !important; color: #7a5300 !important; border: 0 !important; }
+[data-theme="dark"] .topic-badge, [data-theme="dark"] .module-badge { color: var(--accent) !important; }
+.why-needed-box {
+    background: var(--surface-2) !important;
+    border: 1px solid var(--border-color) !important;
+    border-left: 4px solid var(--accent) !important;
+}
+.theory-formula-box { background: var(--surface-2) !important; border-color: var(--border-color) !important; }
+.theory-formula-code { background: var(--code-bg) !important; color: var(--code-text) !important; border-radius: 9px !important; border: 0 !important; }
+.explanation-box { background: var(--surface-2) !important; border-color: var(--border-color) !important; }
+.pitfalls-card { border-left: 4px solid var(--danger) !important; }
+p code, li code, .explanation-box code, .why-needed-box code, .topic-desc code, .stepper-note code, .ex-question code {
+    background: var(--bg-soft) !important; color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important; border-radius: 6px !important;
+    padding: 1px 6px !important; font-size: .88em !important;
+}
+
+/* ---------- Kod oynalari (töq, Python saytidagi kabi) ---------- */
+.code-editor-box { background: var(--code-bg) !important; border: 1px solid var(--code-border) !important; box-shadow: var(--shadow-md) !important; }
+.code-editor-header { background: var(--code-header-bg) !important; border-bottom: 1px solid var(--code-border) !important; }
+.code-editor-title { color: var(--code-text) !important; }
+.code-editor-body, .code-editor-body pre, .exercise-code-editor, .exercise-code-editor pre { background: var(--code-bg) !important; color: var(--code-text); }
+.code-editor-body code.hljs, .exercise-code-editor code.hljs, .ce-pre code.hljs { color: var(--code-text) !important; }
+.code-editor-header .btn-editor {
+    background: rgba(255, 255, 255, .06) !important; color: var(--code-text) !important;
+    border: 1px solid rgba(255, 255, 255, .12) !important;
+}
+.code-editor-header .btn-editor:hover { background: rgba(255, 255, 255, .12) !important; color: #fff !important; border-color: rgba(255, 255, 255, .25) !important; }
+.code-editor-header .btn-editor.ce-run { background: var(--accent) !important; color: #17202d !important; border-color: var(--accent) !important; font-weight: 700; }
+.code-editor-header .btn-editor.ce-run:hover { filter: brightness(1.06); color: #17202d !important; }
+.ce-code .ce-ta { caret-color: var(--accent); }
+.ce-code .ce-ta::selection { background: rgba(255, 201, 51, .3); }
+.code-editor-box:focus-within { box-shadow: 0 0 0 2px var(--accent) !important; }
+.output-box { background: var(--terminal-bg) !important; border: 1px solid var(--terminal-border) !important; }
+.output-content { color: var(--terminal-text) !important; }
+.stepper-code { background: var(--code-bg) !important; color: var(--code-text) !important; }
+.stepper-line.current { background: rgba(255, 201, 51, .16) !important; box-shadow: inset 3px 0 0 var(--accent); }
+.stepper-note { background: var(--surface-2) !important; color: var(--text-color) !important; border-color: var(--border-color) !important; }
+.hljs-comment, .hljs-quote { color: #6b7a99 !important; font-style: italic; }
+
+/* ---------- Tugmalar ---------- */
+.nav-step-btn, .btn-editor, .btn-ex-secondary, .btn-summary-outline, .btn-summary-secondary, .btn-exit-game {
+    background: var(--card-bg) !important; color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important; border-radius: 10px !important;
+    box-shadow: none !important;
+}
+.nav-step-btn:hover:not(:disabled), .btn-editor:hover, .btn-ex-secondary:hover, .btn-summary-outline:hover, .btn-summary-secondary:hover, .btn-exit-game:hover {
+    background: var(--primary-light) !important; border-color: var(--primary) !important; color: var(--primary) !important; transform: none !important;
+}
+.btn-ex-submit, .btn-ingame-submit, .btn-play-level, .btn-summary-primary, .btn-auth-submit, .btn-modal-done, .btn-next-question, .module-test-cta button {
+    background: var(--primary) !important; color: #fff !important; border: 0 !important;
+    border-radius: 10px !important; box-shadow: none !important; filter: none !important;
+}
+.btn-ex-submit:hover, .btn-ingame-submit:hover, .btn-play-level:hover, .btn-summary-primary:hover, .btn-auth-submit:hover, .btn-modal-done:hover, .btn-next-question:hover, .module-test-cta button:hover {
+    background: var(--primary-hover) !important; transform: none !important;
+}
+[data-theme="dark"] .btn-ex-submit, [data-theme="dark"] .btn-ingame-submit, [data-theme="dark"] .btn-play-level,
+[data-theme="dark"] .btn-summary-primary, [data-theme="dark"] .btn-next-question, [data-theme="dark"] .module-test-cta button { color: #0c111b !important; }
+.btn-play-final, .btn-mode-final-top { background: var(--accent) !important; color: #17202d !important; border: 0 !important; box-shadow: none !important; }
+
+/* ---------- Maşqlar ---------- */
+.w3-exercise-card { border-top: 4px solid var(--primary) !important; }
+.ex-xp-badge { background: var(--accent-soft) !important; color: #7a5300 !important; border: 0 !important; }
+[data-theme="dark"] .ex-xp-badge { color: var(--accent) !important; }
+.ex-option-btn, .exercise-option { border-radius: 10px !important; border-color: var(--border-color) !important; background: var(--card-bg) !important; color: var(--text-color) !important; }
+.ex-option-btn:hover, .exercise-option:hover { border-color: var(--primary) !important; }
+.ex-blank-input, .fill-blank-input { background: #fff !important; color: #17202d !important; border: 2px dashed var(--accent) !important; border-radius: 6px !important; }
+
+/* ---------- Örganiş paneli va progress ---------- */
+.learn-fill { background: var(--accent) !important; }
+.learn-track { background: var(--bg-soft) !important; }
+.learn-jump button { border-radius: 8px !important; border: 1px solid var(--border-color) !important; background: var(--card-bg) !important; color: var(--text-color) !important; }
+.learn-jump button.done { background: var(--success-light) !important; color: var(--success) !important; border-color: var(--success) !important; }
+
+/* ---------- Quiz Arena ---------- */
+.arena-level-card:hover { transform: translateY(-2px); }
+.level-number-badge { background: var(--primary-light) !important; color: var(--primary) !important; border: 0 !important; }
+.level-number-badge.badge-final { background: var(--accent) !important; color: #17202d !important; }
+.arena-level-card.level-final-exam { border: 2px solid var(--accent) !important; }
+.in-game-choice-btn { background: var(--card-bg) !important; border: 1px solid var(--border-color) !important; color: var(--text-color) !important; }
+.arena-track-tab-btn.active { box-shadow: none !important; background: var(--primary) !important; color: #fff !important; }
+
+/* ---------- Kod maydoni (playground) ---------- */
+.pg-box { background: var(--card-bg) !important; border-color: var(--border-color) !important; border-radius: 16px !important; }
+.pg-lang { background: rgba(255, 255, 255, .05); color: var(--code-text); border-color: rgba(255, 255, 255, .14); }
+.pg-lang.active { background: var(--accent); color: #17202d; border-color: var(--accent); }
+
+/* ---------- FOOTER (mavjud footer, Python uslubida) ---------- */
+.site-footer {
+    background: var(--bg-soft) !important;
+    border-top: 1px solid var(--border-color) !important;
+    color: var(--text-muted) !important;
+    box-shadow: none !important;
+}
+.site-footer .brand-text { font-size: 1.05rem; }
+.footer-author-info .author-name { font-family: var(--display) !important; color: var(--text-color) !important; letter-spacing: -.02em; }
+.author-bio, .footer-social-desc, .author-org { color: var(--text-muted) !important; }
+.footer-title { color: var(--text-color) !important; font-family: var(--font) !important; font-size: .75rem !important; letter-spacing: .08em !important; text-transform: uppercase; border: 0 !important; }
+.footer-title::after { background: var(--accent) !important; }
+.footer-links-list li a { color: var(--text-muted) !important; }
+.footer-links-list li a:hover { color: var(--primary) !important; background: transparent !important; transform: none !important; }
+.footer-links-list .ft-group { margin-top: 10px; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-subtle); }
+.social-link-card {
+    background: var(--card-bg) !important; color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important; border-radius: 10px !important; box-shadow: none !important;
+}
+.social-link-card:hover { border-color: var(--primary) !important; color: var(--primary) !important; transform: none !important; }
+.ft-sister {
+    display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 12px 14px;
+    background: var(--card-bg); border: 1px solid var(--border-color); border-left: 4px solid var(--accent);
+    border-radius: 12px; color: var(--text-color) !important; text-decoration: none !important;
+}
+.ft-sister:hover { border-color: var(--primary); border-left-color: var(--accent); }
+.ft-sister b { display: block; font-family: var(--display); font-size: 1rem; }
+.ft-sister small { color: var(--text-muted); }
+.ft-sister .ft-sister-mark { flex: none; width: 34px; height: 34px; border-radius: 9px; background: #2d5ea8; display: grid; place-items: center; }
+.footer-bottom { background: transparent !important; border-top: 1px dashed var(--border-color) !important; }
+.footer-bottom-container, .footer-bottom-container p { color: var(--text-muted) !important; }
+.footer-bottom-container strong { color: var(--text-color) !important; }
+.footer-links-list { display: block !important; columns: 2; column-gap: 28px; }
+.footer-links-list li { break-inside: avoid; }
+.footer-links-list .ft-group { break-after: avoid; }
+.footer-links-list .ft-group:first-child { margin-top: 0; }
+@media (max-width: 520px) { .footer-links-list { columns: 1; } }
